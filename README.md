@@ -1,5 +1,7 @@
 # Decky Color Lab 0.4 — Ally experimental build
 
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=github&logoColor=white)](https://github.com/sponsors/davnozdu)
+
 0.4: movie/video players (VLC, mpv, Kodi, Jellyfin, Plex, Stremio, streaming apps; browsers only for non-Steam shortcuts) get, on first focus, the Cinema preset with automatic analysis every 2 s and the HDRTVNet++ pseudo-HDR model. Existing manual profiles are untouched. Letterbox/pillarbox bars are cropped from the analysis thumbnail (reported as `letterbox` fraction) so black bars do not bias the look. HDR defaults to the NPU executor when ~/AsusNPU/hdr-probe/npu-tested.json exists. Any running app can be set manually to «Игра» or «Фильмы и видео» in the panel (stored in its profile). Scene tracking (video default): a capture+histogram probe ~2×/s on CPU, the network runs immediately on a scene cut and otherwise at the chosen interval. `gamescopectl screenshot` captures before the look is applied, so screenshots cannot verify a look; 0.4.1: interval «Авто» (default for Cinema/Games) picks 10 s / 2 s / 1 s from the smoothed picture drift measured by the probes; verification is visual (diagnostic LUT) or offline LUT application.
 
 Two choices: Image-Adaptive-3DLUT adaptive SDR color and HDRTVNet++ AGCM SDR-to-HDR global mapping followed by a custom SDR preview tone map. AGCM is only the global stage, not the full three-stage HDRTVNet++ pipeline. No true HDR output is enabled. The original Pseudo-HDR preset is a separate tone curve.
@@ -29,3 +31,13 @@ verified against its sha256) and unpacks it. Only the system packages
 Without the button the same thing is doable by hand; full procedure, including a from-scratch
 restore after reinstalling the OS: [INSTALL.md](INSTALL.md). Check a machine with
 `scripts/check-runtime.sh`.
+
+## Поддержать проект
+
+Проект делается один, в свободное время и бесплатно. Если он сэкономил вам время —
+можно отблагодарить:
+
+- **GitHub Sponsors**: https://github.com/sponsors/davnozdu — разово или ежемесячно
+- **PayPal**: https://paypal.me/davnozdu
+
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-EA4AAA?logo=github&logoColor=white)](https://github.com/sponsors/davnozdu)
